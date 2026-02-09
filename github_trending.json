@@ -1,0 +1,416 @@
+{
+  "update_time": "2026-02-09 13:16:50",
+  "data": {
+    "daily": [
+      {
+        "name": "KeygraphHQ/shannon",
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "description": "Fully autonomous AI hacker to find actual exploits in your web apps. Shannon has achieved a 96.15% success rate on the hint-free, source-aware XBOW Benchmark.",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1591",
+        "stars_daily": "3479"
+      },
+      {
+        "name": "pydantic/monty",
+        "url": "https://github.com/pydantic/monty",
+        "description": "A minimal, secure Python interpreter written in Rust for use by AI",
+        "language": "Rust",
+        "stars": "Star",
+        "forks": "85",
+        "stars_daily": "456"
+      },
+      {
+        "name": "openai/skills",
+        "url": "https://github.com/openai/skills",
+        "description": "Skills Catalog for Codex",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "400",
+        "stars_daily": "1425"
+      },
+      {
+        "name": "virattt/dexter",
+        "url": "https://github.com/virattt/dexter",
+        "description": "An autonomous agent for deep financial research",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1548",
+        "stars_daily": "1039"
+      },
+      {
+        "name": "microsoft/litebox",
+        "url": "https://github.com/microsoft/litebox",
+        "description": "A security-focused library OS supporting kernel- and user-mode execution",
+        "language": "Rust",
+        "stars": "Star",
+        "forks": "62",
+        "stars_daily": "359"
+      },
+      {
+        "name": "google/langextract",
+        "url": "https://github.com/google/langextract",
+        "description": "A Python library for extracting structured information from unstructured text using LLMs with precise source grounding and interactive visualization.",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "1716",
+        "stars_daily": "438"
+      },
+      {
+        "name": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "description": "An agentic skills framework & software development methodology that works.",
+        "language": "Shell",
+        "stars": "Star",
+        "forks": "3641",
+        "stars_daily": "813"
+      },
+      {
+        "name": "OpenBMB/MiniCPM-o",
+        "url": "https://github.com/OpenBMB/MiniCPM-o",
+        "description": "A Gemini 2.5 Flash Level MLLM for Vision, Speech, and Full-Duplex Multimodal Live Streaming on Your Phone",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "1792",
+        "stars_daily": "212"
+      },
+      {
+        "name": "likec4/likec4",
+        "url": "https://github.com/likec4/likec4",
+        "description": "Visualize, collaborate, and evolve the software architecture with always actual and live diagrams from your code",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "160",
+        "stars_daily": "271"
+      },
+      {
+        "name": "iOfficeAI/AionUi",
+        "url": "https://github.com/iOfficeAI/AionUi",
+        "description": "Free, local, open-source 24/7 Cowork and OpenClaw for Gemini CLI, Claude Code, Codex, OpenCode, Qwen Code, Goose CLI, Auggie, and more | 🌟 Star if you like it!",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1020",
+        "stars_daily": "335"
+      },
+      {
+        "name": "home-assistant/addons",
+        "url": "https://github.com/home-assistant/addons",
+        "description": "➕ Docker add-ons for Home Assistant",
+        "language": "Shell",
+        "stars": "Star",
+        "forks": "1761",
+        "stars_daily": "11"
+      },
+      {
+        "name": "gitbutlerapp/gitbutler",
+        "url": "https://github.com/gitbutlerapp/gitbutler",
+        "description": "The GitButler version control client, backed by Git, powered by Tauri/Rust/Svelte",
+        "language": "Rust",
+        "stars": "Star",
+        "forks": "797",
+        "stars_daily": "414"
+      }
+    ],
+    "weekly": [
+      {
+        "name": "KeygraphHQ/shannon",
+        "url": "https://github.com/KeygraphHQ/shannon",
+        "description": "Fully autonomous AI hacker to find actual exploits in your web apps. Shannon has achieved a 96.15% success rate on the hint-free, source-aware XBOW Benchmark.",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1591",
+        "stars_weekly": "7330"
+      },
+      {
+        "name": "openclaw/openclaw",
+        "url": "https://github.com/openclaw/openclaw",
+        "description": "Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "29206",
+        "stars_weekly": "38587"
+      },
+      {
+        "name": "openai/skills",
+        "url": "https://github.com/openai/skills",
+        "description": "Skills Catalog for Codex",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "400",
+        "stars_weekly": "4433"
+      },
+      {
+        "name": "thedotmack/claude-mem",
+        "url": "https://github.com/thedotmack/claude-mem",
+        "description": "A Claude Code plugin that automatically captures everything Claude does during your coding sessions, compresses it with AI (using Claude's agent-sdk), and injects relevant context back into future sessions.",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1700",
+        "stars_weekly": "9415"
+      },
+      {
+        "name": "badlogic/pi-mono",
+        "url": "https://github.com/badlogic/pi-mono",
+        "description": "AI agent toolkit: coding agent CLI, unified LLM API, TUI & web UI libraries, Slack bot, vLLM pods",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "855",
+        "stars_weekly": "3570"
+      },
+      {
+        "name": "disler/claude-code-hooks-mastery",
+        "url": "https://github.com/disler/claude-code-hooks-mastery",
+        "description": "Master Claude Code Hooks",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "537",
+        "stars_weekly": "560"
+      },
+      {
+        "name": "tobi/qmd",
+        "url": "https://github.com/tobi/qmd",
+        "description": "mini cli search engine for your docs, knowledge bases, meeting notes, whatever. Tracking current sota approaches while being all local",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "367",
+        "stars_weekly": "2082"
+      },
+      {
+        "name": "ThePrimeagen/99",
+        "url": "https://github.com/ThePrimeagen/99",
+        "description": "Neovim AI agent done right",
+        "language": "Lua",
+        "stars": "Star",
+        "forks": "164",
+        "stars_weekly": "902"
+      },
+      {
+        "name": "OpenBMB/ChatDev",
+        "url": "https://github.com/OpenBMB/ChatDev",
+        "description": "ChatDev 2.0: Dev All through LLM-powered Multi-Agent Collaboration",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "3781",
+        "stars_weekly": "1453"
+      },
+      {
+        "name": "pedramamini/Maestro",
+        "url": "https://github.com/pedramamini/Maestro",
+        "description": "Agent Orchestration Command Center",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "190",
+        "stars_weekly": "1181"
+      },
+      {
+        "name": "karpathy/nanochat",
+        "url": "https://github.com/karpathy/nanochat",
+        "description": "The best ChatGPT that $100 can buy.",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "5514",
+        "stars_weekly": "1409"
+      },
+      {
+        "name": "VectifyAI/PageIndex",
+        "url": "https://github.com/VectifyAI/PageIndex",
+        "description": "📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "1032",
+        "stars_weekly": "2712"
+      },
+      {
+        "name": "microsoft/playwright-cli",
+        "url": "https://github.com/microsoft/playwright-cli",
+        "description": "CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots.",
+        "language": "JavaScript",
+        "stars": "Star",
+        "forks": "108",
+        "stars_weekly": "519"
+      },
+      {
+        "name": "j178/prek",
+        "url": "https://github.com/j178/prek",
+        "description": "⚡ Better `pre-commit`, re-engineered in Rust",
+        "language": "Rust",
+        "stars": "Star",
+        "forks": "156",
+        "stars_weekly": "1734"
+      }
+    ],
+    "monthly": [
+      {
+        "name": "openclaw/openclaw",
+        "url": "https://github.com/openclaw/openclaw",
+        "description": "Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "29206",
+        "stars_monthly": "173310"
+      },
+      {
+        "name": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "description": "An agentic skills framework & software development methodology that works.",
+        "language": "Shell",
+        "stars": "Star",
+        "forks": "3641",
+        "stars_monthly": "32946"
+      },
+      {
+        "name": "anomalyco/opencode",
+        "url": "https://github.com/anomalyco/opencode",
+        "description": "The open source coding agent.",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "9635",
+        "stars_monthly": "45981"
+      },
+      {
+        "name": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "description": "Public repository for Agent Skills",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "6579",
+        "stars_monthly": "30302"
+      },
+      {
+        "name": "iOfficeAI/AionUi",
+        "url": "https://github.com/iOfficeAI/AionUi",
+        "description": "Free, local, open-source 24/7 Cowork and OpenClaw for Gemini CLI, Claude Code, Codex, OpenCode, Qwen Code, Goose CLI, Auggie, and more | 🌟 Star if you like it!",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1020",
+        "stars_monthly": "9617"
+      },
+      {
+        "name": "VectifyAI/PageIndex",
+        "url": "https://github.com/VectifyAI/PageIndex",
+        "description": "📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "1032",
+        "stars_monthly": "9236"
+      },
+      {
+        "name": "badlogic/pi-mono",
+        "url": "https://github.com/badlogic/pi-mono",
+        "description": "AI agent toolkit: coding agent CLI, unified LLM API, TUI & web UI libraries, Slack bot, vLLM pods",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "855",
+        "stars_monthly": "6737"
+      },
+      {
+        "name": "tobi/qmd",
+        "url": "https://github.com/tobi/qmd",
+        "description": "mini cli search engine for your docs, knowledge bases, meeting notes, whatever. Tracking current sota approaches while being all local",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "367",
+        "stars_monthly": "6581"
+      },
+      {
+        "name": "remotion-dev/remotion",
+        "url": "https://github.com/remotion-dev/remotion",
+        "description": "🎥 Make videos programmatically with React",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "2166",
+        "stars_monthly": "10479"
+      },
+      {
+        "name": "frankbria/ralph-claude-code",
+        "url": "https://github.com/frankbria/ralph-claude-code",
+        "description": "Autonomous AI development loop for Claude Code with intelligent exit detection",
+        "language": "Shell",
+        "stars": "Star",
+        "forks": "459",
+        "stars_monthly": "5822"
+      },
+      {
+        "name": "asgeirtj/system_prompts_leaks",
+        "url": "https://github.com/asgeirtj/system_prompts_leaks",
+        "description": "Collection of extracted System Prompts from popular chatbots like ChatGPT, Claude & Gemini",
+        "language": "JavaScript",
+        "stars": "Star",
+        "forks": "4920",
+        "stars_monthly": "5865"
+      },
+      {
+        "name": "openai/skills",
+        "url": "https://github.com/openai/skills",
+        "description": "Skills Catalog for Codex",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "400",
+        "stars_monthly": "5362"
+      },
+      {
+        "name": "code-yeongyu/oh-my-opencode",
+        "url": "https://github.com/code-yeongyu/oh-my-opencode",
+        "description": "the best agent harness",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "2191",
+        "stars_monthly": "17955"
+      },
+      {
+        "name": "NevaMind-AI/memU",
+        "url": "https://github.com/NevaMind-AI/memU",
+        "description": "Memory for 24/7 proactive agents like openclaw (moltbot, clawdbot).",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "652",
+        "stars_monthly": "4846"
+      },
+      {
+        "name": "anthropics/claude-plugins-official",
+        "url": "https://github.com/anthropics/claude-plugins-official",
+        "description": "Official, Anthropic-managed directory of high quality Claude Code Plugins.",
+        "language": "Shell",
+        "stars": "Star",
+        "forks": "672",
+        "stars_monthly": "4971"
+      },
+      {
+        "name": "thedotmack/claude-mem",
+        "url": "https://github.com/thedotmack/claude-mem",
+        "description": "A Claude Code plugin that automatically captures everything Claude does during your coding sessions, compresses it with AI (using Claude's agent-sdk), and injects relevant context back into future sessions.",
+        "language": "TypeScript",
+        "stars": "Star",
+        "forks": "1700",
+        "stars_monthly": "13110"
+      },
+      {
+        "name": "ComposioHQ/awesome-claude-skills",
+        "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+        "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
+        "language": "Python",
+        "stars": "Star",
+        "forks": "3142",
+        "stars_monthly": "16387"
+      },
+      {
+        "name": "ThePrimeagen/99",
+        "url": "https://github.com/ThePrimeagen/99",
+        "description": "Neovim AI agent done right",
+        "language": "Lua",
+        "stars": "Star",
+        "forks": "164",
+        "stars_monthly": "2533"
+      },
+      {
+        "name": "lbjlaq/Antigravity-Manager",
+        "url": "https://github.com/lbjlaq/Antigravity-Manager",
+        "description": "Professional Antigravity Account Manager & Switcher. One-click seamless account switching for Antigravity Tools. Built with Tauri v2 + React (Rust).专业的 Antigravity 账号管理与切换工具。为 Antigravity 提供一键无缝账号切换功能。",
+        "language": "Rust",
+        "stars": "Star",
+        "forks": "2522",
+        "stars_monthly": "12160"
+      }
+    ]
+  }
+}
