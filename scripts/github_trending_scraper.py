@@ -42,6 +42,8 @@ class ScraperConfig:
     request_connect_timeout: int
     request_read_timeout: int
     request_retries: int
+    llm_timeout_seconds: int
+    translation_batch_size: int
 
     @classmethod
     def from_env(cls) -> "ScraperConfig":
@@ -57,6 +59,8 @@ class ScraperConfig:
             request_connect_timeout=int(os.getenv("GITHUB_CONNECT_TIMEOUT_SECONDS", "10")),
             request_read_timeout=int(os.getenv("GITHUB_READ_TIMEOUT_SECONDS", "45")),
             request_retries=int(os.getenv("GITHUB_REQUEST_RETRIES", "3")),
+            llm_timeout_seconds=max(30, int(os.getenv("LLM_TIMEOUT_SECONDS", "600"))),
+            translation_batch_size=max(1, int(os.getenv("TRANSLATION_BATCH_SIZE", "4"))),
         )
 
 
@@ -106,7 +110,9 @@ class TrendingScraper:
         }
         print(
             f"正在抓取 {period} trending... "
-            f"(connect={self.config.request_connect_timeout}s, read={self.config.request_read_timeout}s, retries={self.config.request_retries})"
+            f"(connect={self.config.request_connect_timeout}s, "
+            f"read={self.config.request_read_timeout}s, "
+            f"retries={self.config.request_retries})"
         )
         response = self.session.get(
             url,
@@ -140,7 +146,16 @@ class TrendingScraper:
         )
         if not unique_texts:
             return all_data
-        translated = self.translate_batch(unique_texts)
+
+        translated: list[str] = []
+        for start in range(0, len(unique_texts), self.config.translation_batch_size):
+            batch = unique_texts[start : start + self.config.translation_batch_size]
+            print(
+                f"翻译批次 {start // self.config.translation_batch_size + 1} "
+                f"({len(batch)} 条)"
+            )
+            translated.extend(self.translate_batch(batch))
+
         translation_map = dict(zip(unique_texts, translated))
         for period_projects in all_data["data"].values():
             for project in period_projects:
@@ -169,23 +184,36 @@ class TrendingScraper:
                 )
                 content = message.content[0].text.strip()
             else:
-                from openai import OpenAI
-
-                kwargs = {"base_url": self.config.llm_base_url} if self.config.llm_base_url else {}
-                client = OpenAI(api_key=self.config.llm_api_key, **kwargs)
-                response = client.chat.completions.create(
-                    model=self.config.llm_model,
-                    messages=[{"role": "user", "content": prompt}],
-                    temperature=0.1,
+                headers = {
+                    "Authorization": f"Bearer {self.config.llm_api_key}",
+                    "Content-Type": "application/json",
+                }
+                payload = {
+                    "model": self.config.llm_model,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "temperature": 0.1,
+                }
+                session = requests.Session()
+                session.trust_env = False
+                response = session.post(
+                    f"{self.config.llm_base_url.rstrip('/')}/chat/completions",
+                    headers=headers,
+                    json=payload,
+                    timeout=self.config.llm_timeout_seconds,
                 )
-                content = response.choices[0].message.content.strip()
+                response.raise_for_status()
+                data = response.json()
+                content = data["choices"][0]["message"]["content"].strip()
             translated = json.loads(self._strip_markdown_code_fence(content))
             if len(translated) != len(texts):
                 raise ValueError(f"翻译返回数量不匹配: 期望 {len(texts)}，实际 {len(translated)}")
             return translated
         except Exception as exc:
             print(f"翻译失败，保留原文: {exc}")
-            return texts
+            if len(texts) == 1:
+                return texts
+            mid = len(texts) // 2
+            return self.translate_batch(texts[:mid]) + self.translate_batch(texts[mid:])
 
     @staticmethod
     def load_existing_data() -> dict[str, Any] | None:
