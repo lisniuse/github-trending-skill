@@ -3,6 +3,7 @@
 """
 GitHub Trending 爬虫
 爬取每日、每周、每月的trending项目列表并保存为JSON文件
+支持通过 .env 配置大模型翻译 description 字段
 """
 
 import requests
@@ -10,6 +11,110 @@ from bs4 import BeautifulSoup
 import json
 from datetime import datetime
 import time
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+LLM_BASE_URL = os.getenv('LLM_BASE_URL', '').strip()
+LLM_MODEL = os.getenv('LLM_MODEL', '').strip()
+LLM_TYPE = os.getenv('LLM_TYPE', 'openai').strip().lower()  # 'openai' 或 'anth'
+TARGET_LANGUAGE = os.getenv('TARGET_LANGUAGE', '').strip()
+
+
+def translate_batch(texts):
+    """
+    批量翻译文本列表到目标语言，返回等长的翻译结果列表。
+    空字符串原样返回。
+    """
+    if not TARGET_LANGUAGE or not LLM_MODEL:
+        return texts
+
+    # 过滤掉空字符串，记录索引
+    indexed = [(i, t) for i, t in enumerate(texts) if t.strip()]
+    if not indexed:
+        return texts
+
+    indices, to_translate = zip(*indexed)
+
+    # 构造 prompt
+    numbered = '\n'.join(f'{i+1}. {t}' for i, t in enumerate(to_translate))
+    prompt = (
+        f'Translate the following texts to {TARGET_LANGUAGE}. '
+        f'Return ONLY a JSON array of translated strings in the same order, no explanation.\n\n'
+        f'{numbered}'
+    )
+
+    try:
+        if LLM_TYPE == 'anth':
+            import anthropic
+            kwargs = {'base_url': LLM_BASE_URL} if LLM_BASE_URL else {}
+            client = anthropic.Anthropic(api_key=os.getenv('LLM_API_KEY', ''), **kwargs)
+            message = client.messages.create(
+                model=LLM_MODEL,
+                max_tokens=4096,
+                messages=[{'role': 'user', 'content': prompt}]
+            )
+            content = message.content[0].text.strip()
+        else:
+            from openai import OpenAI
+            kwargs = {'base_url': LLM_BASE_URL} if LLM_BASE_URL else {}
+            client = OpenAI(api_key=os.getenv('LLM_API_KEY', 'sk-placeholder'), **kwargs)
+            response = client.chat.completions.create(
+                model=LLM_MODEL,
+                messages=[{'role': 'user', 'content': prompt}],
+                temperature=0.1,
+            )
+            content = response.choices[0].message.content.strip()
+
+        # 解析 JSON 数组
+        # 兼容模型返回带 markdown 代码块的情况
+        if content.startswith('```'):
+            content = content.split('```')[1]
+            if content.startswith('json'):
+                content = content[4:]
+        translated = json.loads(content)
+
+        if len(translated) != len(to_translate):
+            raise ValueError(f'返回数量不匹配: 期望 {len(to_translate)}, 实际 {len(translated)}')
+
+        result = list(texts)
+        for i, idx in enumerate(indices):
+            result[idx] = translated[i]
+        return result
+
+    except Exception as e:
+        print(f'翻译失败，保留原文: {e}')
+        return texts
+
+
+def translate_projects(all_data):
+    """翻译所有时间段内项目的 description 字段（去重后批量翻译）"""
+    if not TARGET_LANGUAGE or not LLM_MODEL:
+        return all_data
+
+    print(f'\n开始翻译 description 到 [{TARGET_LANGUAGE}]，模型: {LLM_MODEL} ({LLM_TYPE})')
+
+    # 收集所有唯一 description
+    unique_texts = list({
+        p['description']
+        for period_data in all_data['data'].values()
+        for p in period_data
+    })
+
+    print(f'共 {len(unique_texts)} 条唯一 description，批量翻译中...')
+    translated_list = translate_batch(unique_texts)
+    translation_map = dict(zip(unique_texts, translated_list))
+
+    # 写回各时间段
+    for period_data in all_data['data'].values():
+        for project in period_data:
+            orig = project['description']
+            project['description'] = translation_map.get(orig, orig)
+
+    print('翻译完成。')
+    return all_data
 
 
 def scrape_trending(period='daily'):
@@ -124,6 +229,9 @@ def main():
         all_data['data'][period] = projects
         # 避免请求过快
         time.sleep(2)
+
+    # 翻译（如果配置了目标语言和模型）
+    all_data = translate_projects(all_data)
 
     # 保存为JSON文件
     output_file = 'github_trending.json'
